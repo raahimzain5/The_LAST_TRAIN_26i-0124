@@ -2,10 +2,9 @@
 #include "level.h"
 #include "logger.h"
 #include "viewer_iface.h"
-#include <iostream>
 
 int main() {
-    // Player State Primitives
+        // Player State Primitives
     int playerFloor = 1;
     int playerRoom = 1;
     int energy = INITIAL_ENERGY;
