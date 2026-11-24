@@ -4,130 +4,6 @@
 #include <iostream>
 using namespace std;
 
-int validatestartingroom
-
-bool loadBuildingMap(const char* filename,
-                     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
-                     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], 
-                     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {
-    ifstream file(filename);
-    if (!file)
-        return false;
-    for (int i = 0; i < NUM_FLOORS; i++) {
-        for (int j = 0; j < ROOMS_PER_FLOOR - 1; j++) {
-            horizontalConn[i][j] = CONN_NONE;
-        }
-        for int (k = 0; k < ROOMS_PER_FLOOR; k++) {
-            entityCounts[i][k] = 0;
-            for int (l = 0; l < MAX_ENTITIES_PER_ROOM; l++) 
-                roomEntities[i][k][l] = ENT_NONE;
-        }
-    }
-    char line[MAX_LINE_LEN];
-    while (file.getline(line, MAX_LINE_LEN)) {
-        int len = strlen(line);
-        for (int i = 0; i + 4 < len; i++) {
-            if (line[i] = 'F' && line[i+1] > 0 && line[i+1] <= 4 && line[i+2] == '-' && line[i+3] == 'R' && line[i+4] == 1) {
-                floornum = line[i+1] - 1;
-                break;
-            }
-        }
-        if (floornum != -1)
-            currentfloor = floornum;
-            int rCol[ROOMS_PER_FLOOR] = {-1, -1, -1, -1};
-                for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
-                    char roomnumchar = '1' + r;
-                for (int i = 0; i + 4 < len; i++) {
-                    if (line[i] == 'F' && line[i + 2] == '-' && line[i + 3] == 'R' && line[i + 4] == roomnumchar) {
-                        rCol[r] = i;
-                        break;
-                    }
-                }
-            }
-
-            // Extract horizontal connection symbols between adjacent rooms
-            for (int j = 0; j < ROOMS_PER_FLOOR - 1; j++) {
-                if (rCol[j] != -1 && rCol[j + 1] != -1) {
-                    char conn = CONN_NONE;
-                    for (int k = rCol[c] + 5; k < rCol[c + 1]; k++) {
-                        // "L1" denotes Lift 1 between R2 and R3, not Locked Door 'L'
-                        if (line[k] == 'L' && k + 1 < rCol[c + 1] && line[k + 1] == '1') {
-                            conn = CONN_NONE;
-                            break;
-                        }
-                        if (line[k] == CONN_DOOR || line[k] == CONN_WINDOW ||
-                            line[k] == CONN_LOCKED_DOOR || line[k] == CONN_SOLID_WALL) {
-                            conn = line[k];
-                            break;
-                        }
-                    }
-                    horizontalConn[currentFloorIdx][c] = conn;
-                }
-            }
-
-            // Record column boundaries for each room to parse entities on the next line
-            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
-                if (r == 0) {
-                    roomStartCol[r] = rCol[0] - 2;
-                } else {
-                    roomStartCol[r] = (rCol[r - 1] + rCol[r]) / 2 + 2;
-                }
-
-                if (r == ROOMS_PER_FLOOR - 1) {
-                    roomEndCol[r] = rCol[r] + 7;
-                } else {
-                    roomEndCol[r] = (rCol[r] + rCol[r + 1]) / 2 + 2;
-                }
-
-                if (roomStartCol[r] < 0) roomStartCol[r] = 0;
-                if (roomEndCol[r] > len) roomEndCol[r] = len;
-            }
-        }
-        // Case B: This is the entity row directly below a floor header line
-        else if (currentFloorIdx != -1) {
-            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
-                int start = roomStartCol[r];
-                int end = roomEndCol[r];
-                if (end > len) end = len;
-
-                for (int k = start; k < end; k++) {
-                    char ch = line[k];
-                    if (isEntitySymbol(ch)) {
-                        int count = entityCounts[currentFloorIdx][r];
-                        if (count < MAX_ENTITIES_PER_ROOM) {
-                            roomEntities[currentFloorIdx][r][count] = ch;
-                            entityCounts[currentFloorIdx][r]++;
-                        }
-                        // Per specification Section 3, F1-R4 holds 2 Energy Packs
-                        if (ch == ENT_ENERGY_PACK && entityCounts[currentFloorIdx][r] < MAX_ENTITIES_PER_ROOM) {
-                            roomEntities[currentFloorIdx][r][entityCounts[currentFloorIdx][r]] = ch;
-                            entityCounts[currentFloorIdx][r]++;
-                        }
-                    }
-                }
-            }
-            currentFloorIdx = -1; // Finished reading this floor's entity row
-        }
-    }
-
-    inFile.close();
-    return true;
-}
-    }
-
-}
-
-bool validateStartingRoom(int startFloor, int startRoom,
-                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {
-    if (startfloor < 1 || startfloor > NUM_FLOORS)
-        return false;
-    if (startRoom < 1 || startRoom > ROOMS_PER_FLOOR)
-        return false;
-    if (horizontalConn[0][0] == '\0')
-        return false;
-    return true;                           
-}
-
 bool symbolvalid(char symbol) {
     switch (symbol) {
         case ENT_MASTER_KEY:       
@@ -152,6 +28,115 @@ bool symbolvalid(char symbol) {
     }
 }
 
+bool loadBuildingMap(const char* filename,
+                     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
+                     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], 
+                     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {
+    ifstream file(filename);
+    if (!file)
+        return false;
+    for (int i = 0; i < NUM_FLOORS; i++) {
+        for (int j = 0; j < ROOMS_PER_FLOOR - 1; j++) {
+            horizontalConn[i][j] = CONN_NONE;
+        }
+        for int (k = 0; k < ROOMS_PER_FLOOR; k++) {
+            entityCounts[i][k] = 0;
+            for int (l = 0; l < MAX_ENTITIES_PER_ROOM; l++) 
+                roomEntities[i][k][l] = ENT_NONE;
+        }
+    }
+    char line[MAX_LINE_LEN];
+    int currentflooridx = -1;
+    int roomstartcol[ROOMS_PER_FLOOR] = {0};
+    int roomendcol[ROOMS_PER_FLOOR] = {0};
+    while (file.getline(line, MAX_LINE_LEN)) {
+        int len = strlen(line);
+        int floornum = -1;
+        for (int i = 0; i + 4 < len; i++) {
+            if (line[i] == 'F' && line[i+1] > 0 && line[i+1] <= 4 && line[i+2] == '-' && line[i+3] == 'R' && line[i+4] == 1) {
+                floornum = line[i+1] - 1;
+                break;
+            }
+        }
+        if (floornum != -1)
+            currentfloor = floornum;
+            int rCol[ROOMS_PER_FLOOR] = {-1, -1, -1, -1};
+                for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
+                    char roomnumchar = '1' + r;
+                for (int i = 0; i + 4 < len; i++) {
+                    if (line[i] == 'F' && line[i + 2] == '-' && line[i + 3] == 'R' && line[i + 4] == roomnumchar) {
+                        rCol[r] = i;
+                        break;
+                    }
+                }
+            }
+            for (int j = 0; j < ROOMS_PER_FLOOR - 1; j++) {
+                if (rCol[j] != -1 && rCol[j + 1] != -1) {
+                    char conn = CONN_NONE;
+                    for (int k = rCol[j] + 5; k < rCol[j + 1]; k++) {
+                        if (line[k] == 'L' && k + 1 < rCol[j + 1] && line[k + 1] == '1') {
+                            conn = CONN_NONE;
+                            break;
+                        }
+                        if (line[k] == CONN_DOOR || line[k] == CONN_WINDOW || line[k] == CONN_LOCKED_DOOR || line[k] == CONN_SOLID_WALL) {
+                            conn = line[k];
+                            break;
+                        }
+                    }
+                    horizontalConn[currentflooridx][c] = conn;
+                }
+            }
+            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
+                if (r == 0) 
+                    roomstartcol[r] = rCol[0] - 2;
+                else 
+                    roomstartcol[r] = (rCol[r - 1] + rCol[r]) / 2 + 2;
+                if (r == ROOMS_PER_FLOOR - 1) 
+                    roomendcol[r] = rCol[r] + 7; 
+                else 
+                    roomendcol[r] = (rCol[r] + rCol[r + 1]) / 2 + 2;
+                if (roomstartcol[r] < 0) roomstartcol[r] = 0;
+                if (roomendcol[r] > len) roomendcol[r] = len;
+            }
+        }
+        else if (currentflooridx != -1) {
+            for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
+                int start = roomstartcol[r];
+                int end = roomendcol[r];
+                if (end > len) end = len;
+                for (int k = start; k < end; k++) {
+                    char ch = line[k];
+                    if (symbolvalid(ch)) {
+                        int count = entityCounts[currentFloorIdx][r];
+                        if (count < MAX_ENTITIES_PER_ROOM) {
+                            roomEntities[currentflooridx][r][count] = ch;
+                            entityCounts[currentflooridx][r]++;
+                        }
+                        if (ch == ENT_ENERGY_PACK && entityCounts[currentflooridx][r] < MAX_ENTITIES_PER_ROOM) {
+                            roomEntities[currentflooridx][r][entityCounts[currentflooridx][r]] = ch;
+                            entityCounts[currentflooridx][r]++;
+                        }
+                    }
+                }
+            }
+            currentflooridx = -1;
+        }
+    file.close();
+    return true;
+}
+
+bool validateStartingRoom(int startFloor, int startRoom,
+                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {
+    if (startfloor < 1 || startfloor > NUM_FLOORS)
+        return false;
+    if (startRoom < 1 || startRoom > ROOMS_PER_FLOOR)
+        return false;
+    if (horizontalConn[0][0] == '\0')
+        return false;
+    return true;                           
+}
+
+
 const char* getentityname(char symbol) {
     switch (symbol) {
         case ENT_MASTER_KEY: return "Master key";   
@@ -173,5 +158,97 @@ const char* getentityname(char symbol) {
         default 
             return "Unidentified entity";
     }
+}
+
+bool loadInitialState(const char* filename,
+                      int& playerFloor, int& playerRoom,
+                      int& energy, int& time, int& score,
+                      char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
+                      bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft) {
+    ifstream file(filename);
+    if (!file) 
+        return false;
+    energy = INITIAL_ENERGY;
+    time = INITIAL_TIME;
+    score = INITIAL_SCORE;
+    inventoryCount = 0;
+    emergencyTripsLeft = 0;
+    for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++) 
+        inventory[i] = ENT_NONE;
+    for (int i = 0; i < NUM_OBJECTIVES; i++) 
+        objectives[i] = false;
+    bool playerselects = true;
+    char line[MAX_LINE_LEN];
+    while (file.getline(line, MAX_LINE_LEN)) {
+        int colonpos = -1;
+        for (int i = 0; line[i] != '\0'; i++) {
+            if (line[i] == ':') {
+                colonpos = i;
+                break;
+            }
+        }
+        if (colonpos == -1) 
+            continue;
+        line[colonpos] = '\0';
+        char* key = line;
+        char* val = &line[colonpos + 1];
+        trimspace(key);
+        trimspace(val);
+        if (stringsequal(key, "INITIAL_ENERGY")) 
+            energy = atoi(val);
+        else if (stringsequal(key, "INITIAL_TIME")) 
+            time = atoi(val);
+        else if (stringsequal(key, "INITIAL_SCORE")) 
+            score = atoi(val);
+        else if (stringsequal(key, "START_ROOM")) {
+            if (stringsequal(val, "PLAYER_SELECTS")) 
+                playerselects = true;
+            else if (strlen(val) >= 5 && val[0] == 'F' && val[3] == 'R') {
+                playerFloor = val[1] - '0';
+                playerRoom = val[4] - '0';
+                playerselects = false;
+            }
+        } 
+        else if (stringsequal(key, "PASSENGER_RESCUED") && stringEquals(val, "YES")) 
+            objectives[OBJ_PASSENGER_RESCUED] = true;
+        else if (stringsequal(key, "CAT_RESCUED") && stringsequal(val, "YES")) 
+            objectives[OBJ_CAT_SECURED] = true;
+        else if (stringsequal(key, "CABINET_UNLOCKED") && stringsqual(val, "YES")) 
+            objectives[OBJ_CABINET_UNLOCKED] = true;
+        else if (stringsequal(key, "TRAIN_KEY_COLLECTED") && stringsequal(val, "YES")) 
+            objectives[OBJ_TRAIN_KEY] = true;
+        else if (stringsequal(key, "FUSE_INSTALLED") && stringsequal(val, "YES"))  {
+            objectives[OBJ_FUSE_INSTALLED] = true;
+            objectives[OBJ_LIFT2_ACTIVE] = true;
+        } 
+        else if (stringsequal(key, "LIFT_PASS_COLLECTED") && stringsequal(val, "YES")) 
+            objectives[OBJ_LIFT_PASS] = true;
+        else if (stringsequal(key, "TRAIN_PREPARED") && stringsequal(val, "YES")) 
+            objectives[OBJ_TRAIN_PREPARED] = true;
+    file.close();
+    if (playerselects) {
+        char validConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];
+        validConn[0][0] = CONN_WINDOW;
+        while (true) {
+            cout << "Select starting Floor (1-" << NUM_FLOORS << "): ";
+            if (!(cin >> playerFloor)) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid input. Please enter a number" << endl;
+                continue;
+            }
+            cout << "Select starting Room (1-" << ROOMS_PER_FLOOR << "): ";
+            if (!(cin >> playerRoom)) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                cout << "Invalid input. Please enter a number" << endl;
+                continue;
+            }
+            if (validateStartingRoom(playerFloor, playerRoom, validConn)) 
+                break;
+            cout << "Invalid room! Floor must be 1-5 and Room must be 1-4" << endl;
+        }
+    }
+    return true;
 }
 // Modular implementation using primitive arrays for map parsing and verification
