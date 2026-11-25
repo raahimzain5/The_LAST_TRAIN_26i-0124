@@ -2,6 +2,7 @@
 #include "util.h"
 #include <fstream>
 #include <iostream>
+#include <cstdlib>
 using namespace std;
 
 bool symbolvalid(char symbol) {
@@ -192,16 +193,16 @@ bool loadInitialState(const char* filename,
         line[colonpos] = '\0';
         char* key = line;
         char* val = &line[colonpos + 1];
-        trimspace(key);
-        trimspace(val);
-        if (stringsequal(key, "INITIAL_ENERGY")) 
+        trimWhitespace(key);
+        trimWhitespace(val);
+        if (stringEquals(key, "INITIAL_ENERGY")) 
             energy = atoi(val);
-        else if (stringsequal(key, "INITIAL_TIME")) 
+        else if (stringEquals(key, "INITIAL_TIME")) 
             time = atoi(val);
-        else if (stringsequal(key, "INITIAL_SCORE")) 
+        else if (stringEquals(key, "INITIAL_SCORE")) 
             score = atoi(val);
-        else if (stringsequal(key, "START_ROOM")) {
-            if (stringsequal(val, "PLAYER_SELECTS")) 
+        else if (stringEquals(key, "START_ROOM")) {
+            if (stringEquals(val, "PLAYER_SELECTS")) 
                 playerselects = true;
             else if (strlen(val) >= 5 && val[0] == 'F' && val[3] == 'R') {
                 playerFloor = val[1] - '0';
@@ -209,21 +210,21 @@ bool loadInitialState(const char* filename,
                 playerselects = false;
             }
         } 
-        else if (stringsequal(key, "PASSENGER_RESCUED") && stringEquals(val, "YES")) 
+        else if (stringEquals(key, "PASSENGER_RESCUED") && stringEquals(val, "YES")) 
             objectives[OBJ_PASSENGER_RESCUED] = true;
-        else if (stringsequal(key, "CAT_RESCUED") && stringsequal(val, "YES")) 
+        else if (stringEquals(key, "CAT_RESCUED") && stringEquals(val, "YES")) 
             objectives[OBJ_CAT_SECURED] = true;
-        else if (stringsequal(key, "CABINET_UNLOCKED") && stringsqual(val, "YES")) 
+        else if (stringEquals(key, "CABINET_UNLOCKED") && stringEquals(val, "YES")) 
             objectives[OBJ_CABINET_UNLOCKED] = true;
-        else if (stringsequal(key, "TRAIN_KEY_COLLECTED") && stringsequal(val, "YES")) 
+        else if (stringEquals(key, "TRAIN_KEY_COLLECTED") && stringEquals(val, "YES")) 
             objectives[OBJ_TRAIN_KEY] = true;
-        else if (stringsequal(key, "FUSE_INSTALLED") && stringsequal(val, "YES"))  {
+        else if (stringEquals(key, "FUSE_INSTALLED") && stringEquals(val, "YES"))  {
             objectives[OBJ_FUSE_INSTALLED] = true;
             objectives[OBJ_LIFT2_ACTIVE] = true;
         } 
-        else if (stringsequal(key, "LIFT_PASS_COLLECTED") && stringsequal(val, "YES")) 
+        else if (stringEquals(key, "LIFT_PASS_COLLECTED") && stringEquals(val, "YES")) 
             objectives[OBJ_LIFT_PASS] = true;
-        else if (stringsequal(key, "TRAIN_PREPARED") && stringsequal(val, "YES")) 
+        else if (stringEquals(key, "TRAIN_PREPARED") && stringEquals(val, "YES")) 
             objectives[OBJ_TRAIN_PREPARED] = true;
     file.close();
     if (playerselects) {

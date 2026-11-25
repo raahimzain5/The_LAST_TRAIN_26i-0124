@@ -3,13 +3,13 @@
 #include <cstring>
 using namespace std;
 
-int rangeval(int value, int max, int min) {
+int clampInt(int value, int max, int min) {
     if (value > max) return max;
     else if (value < min) return min;
     return value;
 }
 
-void trimspace(char* str) {
+void trimWhitespace(char* str) {
         if (str == nullptr) return;
         int len = strlen(str);
         int start = 0;
@@ -28,18 +28,18 @@ void trimspace(char* str) {
         str[index] = '\0';
 }
 
-bool stringsequal(const char* a, const char* b) {
+bool stringEquals(const char* a, const char* b) {
     if (a == nullptr || b == nullptr) return false;
     if (strcmp(a, b) == 0) 
         return true;
     else return false;
 }
 
-void header(const char* title) {
+void printHeader(const char* title) {
     cout << title << endl;
 }
 
-void seperatescreen() {
+void clearScreen() {
     cout << "-----------------------------------------------" << endl;
 }
 // Primitive helper utilities, clamping, and screen control
