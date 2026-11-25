@@ -138,7 +138,7 @@ bool validateStartingRoom(int startFloor, int startRoom,
 }
 
 
-const char* getentityname(char symbol) {
+const char* getEntityName(char symbol) {
     switch (symbol) {
         case ENT_MASTER_KEY: return "Master key";   
         case ENT_ENERGY_PACK: return "Energy pack";     
