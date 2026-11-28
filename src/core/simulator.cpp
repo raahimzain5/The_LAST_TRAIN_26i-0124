@@ -9,7 +9,6 @@
 #include "level.h"
 
 #include <iostream>
-#include <limits>
 using namespace std;
 
 
@@ -96,6 +95,12 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
     if (!connected)
     {
         cout << "No direct connection to this room!" << endl;
+        return false;
+    }
+
+    if (connType == CONN_LOCKED_DOOR && !unlockFloor3Door(inventory, inventoryCount))
+    {
+        cout << "The Floor 3 door is locked! You need the Master Key (<)." << endl;
         return false;
     }
 
@@ -221,7 +226,7 @@ bool handleCollectCommand(
     int& entityCount,
     char inventory[MAX_INVENTORY_CAPACITY],
     int& inventoryCount,
-    bool objectives[NUM_OBJECTIVES])
+    bool objectives[NUM_OBJECTIVES], int &emergencyTripsLeft)
 {
     if (currentFloor < 1 || currentFloor > NUM_FLOORS ||
         currentRoom < 1 || currentRoom > ROOMS_PER_FLOOR)
@@ -387,6 +392,10 @@ bool handleCollectCommand(
             objectives[OBJ_FUSE_COLLECTED] = true;
             break;
 
+        case ENT_EMERGENCY_CARD:
+            emergencyTripsLeft = 3;
+            break;
+        
         case ENT_LIFT_PASS:
             objectives[OBJ_LIFT_PASS] = true;
             applyScoreDelta(score, SCORE_LIFT_PASS);
@@ -507,6 +516,40 @@ bool handleUseCommand(
         return true;
     }
 
+    if (itemSymbol == ENT_CABINET_TRAIN_KEY)
+    {
+        if (currentFloor != 5 || currentRoom != 2)
+        {
+            cout << "You must be at the Train Platform (F5-R2) to use the Train Key!" << endl;
+            return false;
+        }
+
+        if (!objectives[OBJ_PASSENGER_RESCUED] || !objectives[OBJ_CAT_SECURED])
+        {
+            cout << "You cannot depart yet! Rescue the Passenger and Cat first." << endl;
+            return false;
+        }
+
+        if (energy < -COST_ITEM_USE_ENERGY ||
+            time < -COST_ITEM_USE_TIME)
+        {
+            cout << "Insufficient Energy or Time!" << endl;
+            return false;
+        }
+
+        applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+
+        objectives[OBJ_TRAIN_PREPARED] = true;
+        objectives[OBJ_MISSION_WON] = true;
+
+        applyScoreDelta(score, SCORE_PREPARE_TRAIN);
+        applyScoreDelta(score, SCORE_MISSION_COMPLETE);
+
+        removeItem(inventory, inventoryCount, ENT_CABINET_TRAIN_KEY);
+
+        cout << "Train prepared and boarded! MISSION ACCOMPLISHED!" << endl;
+        return true;
+    }
     cout << "This item cannot be used directly!" << endl;
     return false;
 }
@@ -589,33 +632,35 @@ void runSimulation(
     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
-    int selectedFloor;
-    int selectedRoom;
-
-    cout << "\nSelect your starting floor (1-5): ";
-    cin >> selectedFloor;
-
-    cout << "Select your starting room (1-4): ";
-    cin >> selectedRoom;
-
-    if (cin.fail())
+    if (!validateStartingRoom(playerFloor, playerRoom, horizontalConn))
     {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Invalid starting location!" << endl;
-        return;
+        int selectedFloor;
+        int selectedRoom;
+
+        cout << "\nSelect your starting floor (1-5): ";
+        cin >> selectedFloor;
+
+        cout << "Select your starting room (1-4): ";
+        cin >> selectedRoom;
+
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Invalid starting location!" << endl;
+            return;
+        }
+
+        if (!validateStartingRoom(selectedFloor, selectedRoom,
+                                  horizontalConn))
+        {
+            cout << "Invalid starting room!" << endl;
+            return;
+        }
+
+        playerFloor = selectedFloor;
+        playerRoom = selectedRoom;
     }
-
-    if (!validateStartingRoom(selectedFloor, selectedRoom,
-                              horizontalConn))
-    {
-        cout << "Invalid starting room!" << endl;
-        return;
-    }
-
-    playerFloor = selectedFloor;
-    playerRoom = selectedRoom;
-
     bool running = true;
 
     while (running)
@@ -654,7 +699,7 @@ void runSimulation(
         if (cin.fail())
         {
             cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore(1000, '\n');
             cout << "Invalid input!" << endl;
             continue;
         }
@@ -675,7 +720,7 @@ void runSimulation(
                 if (cin.fail())
                 {
                     cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cin.ignore(1000, '\n');
                     cout << "Invalid destination!" << endl;
                     break;
                 }
@@ -716,7 +761,7 @@ void runSimulation(
                 if (cin.fail())
                 {
                     cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cin.ignore(1000, '\n');
                     cout << "Invalid item symbol!" << endl;
                     break;
                 }
@@ -728,7 +773,7 @@ void runSimulation(
                     roomEntities,
                     entityCounts[playerFloor - 1][playerRoom - 1],
                     inventory, inventoryCount,
-                    objectives
+                    objectives, emergencyTripsLeft
                 );
 
                 break;
@@ -744,7 +789,7 @@ void runSimulation(
                 if (cin.fail())
                 {
                     cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cin.ignore(1000, '\n');
                     cout << "Invalid item symbol!" << endl;
                     break;
                 }
@@ -770,7 +815,7 @@ void runSimulation(
                 if (cin.fail())
                 {
                     cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cin.ignore(1000, '\n');
                     cout << "Invalid code!" << endl;
                     break;
                 }
@@ -855,7 +900,7 @@ void runSimulation(
         if (running)
         {
             cout << "\nPress Enter to continue...";
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore(1000, '\n');
             cin.get();
         }
     }
