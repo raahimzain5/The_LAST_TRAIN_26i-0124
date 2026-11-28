@@ -28,7 +28,7 @@ bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& invent
     for (int i = 0; i < inventoryCount; i++) {
         if (inventory[i] == ENT_FUSE) {
             fusepos = i;
-            break:
+            break;
         }
     }
     if (fusepos == -1) return false;
