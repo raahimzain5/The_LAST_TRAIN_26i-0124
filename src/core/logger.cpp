@@ -3,6 +3,7 @@
 #include <fstream>
 #include <cstring>
 #include <cstdlib>
+#include<iostream>
 using namespace std;
 // File persistence for savegame.txt and game_summary.txt using primitive variables
 bool saveGameStateToFile(const char* filename,
@@ -42,9 +43,9 @@ bool saveGameStateToFile(const char* filename,
     file << endl;
     for (int i = 0; i < NUM_FLOORS; i++) {
         for (int j = 0; j < ROOMS_PER_FLOOR; j++) {
-            ecount = entityCounts[i][j];
+            int ecount = entityCounts[i][j];
             file << "Room: " << i + 1 << " Floor: " << j + 1 << "= " << ecount;
-            for (int j = 0; j < MAX_ENTITIES_PER_ROOM; j++) 
+            for (int k = 0; k < MAX_ENTITIES_PER_ROOM; k++) 
                 file << " " << roomEntities[i][j][k];
             file << endl;
         }

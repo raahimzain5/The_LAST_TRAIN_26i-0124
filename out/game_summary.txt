@@ -1,0 +1,20 @@
+THE LAST TRAIN - GAME SUMMARY REPORT
+Result: Defeat :( (Mission Incomplete)
+Final Score: 0/520
+Remaining Energy : 0/100
+Remaining Time : 0/50
+Objectives checklist: 
+  [INCOMPLETE] Collect Master Key (<)
+  [INCOMPLETE] Discover Clue Digit 4 (F3-R2)
+  [INCOMPLETE] Discover Clue Digit 2 (F4-R3)
+  [INCOMPLETE] Discover Clue Digit 7 (F5-R1)
+  [INCOMPLETE] Unlock Security Cabinet (Code 427)
+  [INCOMPLETE] Acquire Train Key (^)
+  [INCOMPLETE] Collect Fuse (*)
+  [INCOMPLETE] Install Fuse at Control Panel (F3-R4)
+  [INCOMPLETE] Acquire Lift Pass (()
+  [INCOMPLETE] Restore Lift 2 Operational Status
+  [INCOMPLETE] Rescue Injured Passenger (F4-R1)
+  [INCOMPLETE] Collect Cat Carrier (@)
+  [INCOMPLETE] Secure Stranded Cat (F3-R3)
+  [INCOMPLETE] Prepare & Board Train (F5-R2)

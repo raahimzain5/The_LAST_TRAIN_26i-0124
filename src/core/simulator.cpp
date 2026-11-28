@@ -543,7 +543,7 @@ bool handleUseCommand(
         objectives[OBJ_MISSION_WON] = true;
 
         applyScoreDelta(score, SCORE_PREPARE_TRAIN);
-        applyScoreDelta(score, SCORE_MISSION_COMPLETE);
+        applyScoreDelta(score, SCORE_MISSION_VICTORY);
 
         removeItem(inventory, inventoryCount, ENT_CABINET_TRAIN_KEY);
 

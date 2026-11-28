@@ -1,5 +1,6 @@
 #include "viewer_iface.h"
 #include "util.h"
+#include "level.h"
 #include <iostream>
 using namespace std;
 // Terminal UI and dashboard rendering using primitive parameters
@@ -7,17 +8,17 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft) {
     cout << "The Last Train --- Dashboard" << endl;
-    cout << "Current location: " << playerFloor << playerRoom << endl;
+    cout << "Current location: F" << playerFloor << " " << "R" << playerRoom << endl;
     cout << "Energy remaining: " << energy << "/" << MAX_ENERGY << endl;
-    cout << "Time remaining: " << time << MAX_TIME << endl;
+    cout << "Time remaining: " << time << "/" << MAX_TIME << endl;
     cout << "Current score: " << score << "/" << "520" << endl;
     cout << "Emergency trips left for lift 2: " << emergencyTripsLeft << endl;
-    cout << "Your current inventory: "
+    cout << "Your current inventory: ";
     if (inventoryCount == 0)
         cout << "Empty" << endl;
     else {
         for (int i = 0; i < inventoryCount; i++) {
-            cout << "[" inventory[i] << "] " << getEntityName[inventory[i]];
+            cout << "[" << inventory[i] << "] " << getEntityName(inventory[i]);
             if (i < inventoryCount - 1) cout << ", ";
         }
         cout << endl;
@@ -44,21 +45,21 @@ void renderRoomDetails(int floor, int room,
 
 void renderAsciiBuilding(int playerFloor, int playerRoom) {
     cout << "---Building map---" << endl;
-    for (int i = NUM_FLOORS; i >= 1; i--) {
-        if (i == 4) 
+    for (int f = NUM_FLOORS; f >= 1; f--) {
+        if (f == 4) 
             cout << "S3 | ";
-        else if (i == 2) 
+        else if (f == 2) 
             cout << "S2 | ";
-        else if (i == 1) 
+        else if (f == 1) 
             cout << "S1 | ";
         else 
             cout << "   | ";
-        for (int j = 1; j <= ROOMS_PER_FLOOR; j++) {
-            if (i == playerFloor && j == playerRoom) 
+        for (int r = 1; r <= ROOMS_PER_FLOOR; r++) {
+            if (f == playerFloor && r == playerRoom) 
                 cout << "[ *P* ]";
             else 
                 cout << "[F" << f << "-R" << r << "]";
-            if (j < ROOMS_PER_FLOOR) {
+            if (r < ROOMS_PER_FLOOR) {
                 if (f == 5 && (r == 1 || r == 2)) cout << " D ";
                 else if (f == 5 && r == 3) cout << " W ";
                 else if (f == 4 && r == 1) cout << " W ";
@@ -79,7 +80,9 @@ void renderAsciiBuilding(int playerFloor, int playerRoom) {
         } else {
             cout << " | " << endl;
         }
+        cout << endl;
     }
+    cout << endl;
     cout << "Legend: [*P*]=You, D=Door, W=Window, L=Locked, #=Wall, S1-S3=Stairs, L1/L2=Lifts" << endl;
 }
 

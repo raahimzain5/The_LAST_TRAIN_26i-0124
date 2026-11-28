@@ -24,7 +24,7 @@ bool symbolvalid(char symbol) {
         case ENT_CAT_CARRIER:      
         case ENT_OBSERVATION_TOKEN:
             return true;
-        default 
+        default: 
             return false;
     }
 }
@@ -40,9 +40,9 @@ bool loadBuildingMap(const char* filename,
         for (int j = 0; j < ROOMS_PER_FLOOR - 1; j++) {
             horizontalConn[i][j] = CONN_NONE;
         }
-        for int (k = 0; k < ROOMS_PER_FLOOR; k++) {
+        for (int k = 0; k < ROOMS_PER_FLOOR; k++) {
             entityCounts[i][k] = 0;
-            for int (l = 0; l < MAX_ENTITIES_PER_ROOM; l++) 
+            for (int l = 0; l < MAX_ENTITIES_PER_ROOM; l++) 
                 roomEntities[i][k][l] = ENT_NONE;
         }
     }
@@ -54,13 +54,13 @@ bool loadBuildingMap(const char* filename,
         int len = strlen(line);
         int floornum = -1;
         for (int i = 0; i + 4 < len; i++) {
-            if (line[i] == 'F' && line[i+1] > 0 && line[i+1] <= 4 && line[i+2] == '-' && line[i+3] == 'R' && line[i+4] == 1) {
-                floornum = line[i+1] - 1;
+            if (line[i] == 'F' && line[i+1] >= '1' && line[i+1] <= '5' && line[i+2] == '-' && line[i+3] == 'R' && line[i+4] == '1') {
+                floornum = line[i+1] - '1';
                 break;
             }
         }
-        if (floornum != -1)
-            currentfloor = floornum;
+        if (floornum != -1) {
+            currentflooridx = floornum;
             int rCol[ROOMS_PER_FLOOR] = {-1, -1, -1, -1};
                 for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
                     char roomnumchar = '1' + r;
@@ -84,7 +84,7 @@ bool loadBuildingMap(const char* filename,
                             break;
                         }
                     }
-                    horizontalConn[currentflooridx][c] = conn;
+                    horizontalConn[currentflooridx][j] = conn;
                 }
             }
             for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
@@ -108,7 +108,7 @@ bool loadBuildingMap(const char* filename,
                 for (int k = start; k < end; k++) {
                     char ch = line[k];
                     if (symbolvalid(ch)) {
-                        int count = entityCounts[currentFloorIdx][r];
+                        int count = entityCounts[currentflooridx][r];
                         if (count < MAX_ENTITIES_PER_ROOM) {
                             roomEntities[currentflooridx][r][count] = ch;
                             entityCounts[currentflooridx][r]++;
@@ -122,13 +122,14 @@ bool loadBuildingMap(const char* filename,
             }
             currentflooridx = -1;
         }
+}
     file.close();
     return true;
-}
+                     }
 
 bool validateStartingRoom(int startFloor, int startRoom,
                           const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {
-    if (startfloor < 1 || startfloor > NUM_FLOORS)
+    if (startFloor < 1 || startFloor > NUM_FLOORS)
         return false;
     if (startRoom < 1 || startRoom > ROOMS_PER_FLOOR)
         return false;
@@ -156,7 +157,7 @@ const char* getEntityName(char symbol) {
         case ENT_CABINET_TRAIN_KEY: return "Train key";
         case ENT_CAT_CARRIER: return "Cat carrier";     
         case ENT_OBSERVATION_TOKEN: return "Observation token";
-        default 
+        default:
             return "Unidentified entity";
     }
 }
@@ -250,7 +251,7 @@ bool loadInitialState(const char* filename,
             cout << "Invalid room! Floor must be 1-5 and Room must be 1-4" << endl;
         }
     }
-    return true;
     }
-                      }
+    return true; 
+}
 
