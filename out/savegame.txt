@@ -1,16 +1,16 @@
 Player floor= 1
-Player room= 1
-Energy= 100
-Time= 50
-Score= 0
+Player room= 2
+Energy= 96
+Time= 47
+Score= 10
 Emergency trips= 0
-Inventory= 0
+Inventory= 1
 Inventory items= 
-None
+<
 Objectives= 
-0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 Room: 1 Floor: 1= 0          
-Room: 1 Floor: 2= 1 <        
+Room: 1 Floor: 2= 0          
 Room: 1 Floor: 3= 0          
 Room: 1 Floor: 4= 2 ) )      
 Room: 2 Floor: 1= 0          
@@ -18,8 +18,8 @@ Room: 2 Floor: 2= 0
 Room: 2 Floor: 3= 1 \        
 Room: 2 Floor: 4= 0          
 Room: 3 Floor: 1= 0          
-Room: 3 Floor: 2= 1 4        
-Room: 3 Floor: 3= 2 * ~      
+Room: 3 Floor: 2= 2 4 *      
+Room: 3 Floor: 3= 1 ~        
 Room: 3 Floor: 4= 2 ; (      
 Room: 4 Floor: 1= 1 !        
 Room: 4 Floor: 2= 2 % $      

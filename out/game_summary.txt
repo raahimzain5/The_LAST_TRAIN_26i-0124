@@ -1,10 +1,10 @@
 THE LAST TRAIN - GAME SUMMARY REPORT
 Result: Defeat :( (Mission Incomplete)
-Final Score: 0/520
-Remaining Energy : 0/100
-Remaining Time : 0/50
+Final Score: 10/520
+Remaining Energy : 96/100
+Remaining Time : 47/100
 Objectives checklist: 
-  [INCOMPLETE] Collect Master Key (<)
+  [COMPLETED] Collect Master Key (<)
   [INCOMPLETE] Discover Clue Digit 4 (F3-R2)
   [INCOMPLETE] Discover Clue Digit 2 (F4-R3)
   [INCOMPLETE] Discover Clue Digit 7 (F5-R1)
