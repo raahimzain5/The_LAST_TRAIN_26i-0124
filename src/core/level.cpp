@@ -222,11 +222,12 @@ bool loadInitialState(const char* filename,
         else if (stringEquals(key, "FUSE_INSTALLED") && stringEquals(val, "YES"))  {
             objectives[OBJ_FUSE_INSTALLED] = true;
             objectives[OBJ_LIFT2_ACTIVE] = true;
-        } 
+        }
         else if (stringEquals(key, "LIFT_PASS_COLLECTED") && stringEquals(val, "YES")) 
             objectives[OBJ_LIFT_PASS] = true;
         else if (stringEquals(key, "TRAIN_PREPARED") && stringEquals(val, "YES")) 
             objectives[OBJ_TRAIN_PREPARED] = true;
+        }
     file.close();
     if (playerselects) {
         char validConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];
@@ -250,7 +251,6 @@ bool loadInitialState(const char* filename,
                 break;
             cout << "Invalid room! Floor must be 1-5 and Room must be 1-4" << endl;
         }
-    }
     }
     return true; 
 }
