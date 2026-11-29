@@ -65,7 +65,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
             connected = true;
         }
         else if (canUseLift1(currentFloor, targetFloor) &&
-                 currentRoom == targetRoom &&
+                 (currentRoom == 2 || currentRoom == 3) &&
                  (currentRoom == 2 || currentRoom == 3))
         {
             connType = '1';

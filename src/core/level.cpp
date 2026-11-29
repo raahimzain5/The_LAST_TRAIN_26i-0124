@@ -91,11 +91,11 @@ bool loadBuildingMap(const char* filename,
                 if (r == 0) 
                     roomstartcol[r] = rCol[0] - 2;
                 else 
-                    roomstartcol[r] = (rCol[r - 1] + rCol[r]) / 2 + 2;
+                    roomstartcol[r] = (rCol[r - 1] + rCol[r]) / 2 + 3;
                 if (r == ROOMS_PER_FLOOR - 1) 
                     roomendcol[r] = rCol[r] + 7; 
                 else 
-                    roomendcol[r] = (rCol[r] + rCol[r + 1]) / 2 + 2;
+                    roomendcol[r] = (rCol[r] + rCol[r + 1]) / 2 + 3;
                 if (roomstartcol[r] < 0) roomstartcol[r] = 0;
                 if (roomendcol[r] > len) roomendcol[r] = len;
             }
