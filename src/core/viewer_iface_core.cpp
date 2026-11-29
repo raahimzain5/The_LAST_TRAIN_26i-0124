@@ -7,7 +7,7 @@ using namespace std;
 void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int score,
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft) {
-    cout << "The Last Train --- Dashboard" << endl;
+    cout << "Dashboard: " << endl;
     cout << "Current location: F" << playerFloor << " " << "R" << playerRoom << endl;
     cout << "Energy remaining: " << energy << "/" << MAX_ENERGY << endl;
     cout << "Time remaining: " << time << "/" << MAX_TIME << endl;
@@ -44,7 +44,8 @@ void renderRoomDetails(int floor, int room,
 
 
 void renderAsciiBuilding(int playerFloor, int playerRoom) {
-    cout << "---Building map---" << endl;
+    cout << "          ---Building map---" << endl;
+    cout << endl;
     for (int f = NUM_FLOORS; f >= 1; f--) {
         if (f == 4) 
             cout << "S3 | ";
@@ -84,6 +85,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom) {
     }
     cout << endl;
     cout << "Legend: [*P*]=You, D=Door, W=Window, L=Locked, #=Wall, S1-S3=Stairs, L1/L2=Lifts" << endl;
+    cout << endl;
 }
 
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) {
